@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>Rui Liu on Bhavin Jawade</title>
+    <link>https://bhavinjawade.github.io/authors/rui-liu/</link>
+    <description>Recent content in Rui Liu on Bhavin Jawade</description>
+    <generator>Hugo -- gohugo.io</generator>
+    <language>en-us</language>
+    <lastBuildDate>Wed, 30 Sep 2026 00:00:00 -0700</lastBuildDate>
+    
+	<atom:link href="https://bhavinjawade.github.io/authors/rui-liu/index.xml" rel="self" type="application/rss+xml" />
+    
+    
+    <item>
+      <title>Align Then Reason: A Multimodal Lip-Sync Judge for Dubbing</title>
+      <link>https://bhavinjawade.github.io/publication/align-then-reason/</link>
+      <pubDate>Wed, 30 Sep 2026 00:00:00 -0700</pubDate>
+      
+      <guid>https://bhavinjawade.github.io/publication/align-then-reason/</guid>
+      <description>Under review at a top-tier computer vision conference</description>
+    </item>
+    
+  </channel>
+</rss>

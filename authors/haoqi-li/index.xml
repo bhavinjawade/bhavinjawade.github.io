@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>Haoqi Li on Bhavin Jawade</title>
+    <link>https://bhavinjawade.github.io/authors/haoqi-li/</link>
+    <description>Recent content in Haoqi Li on Bhavin Jawade</description>
+    <generator>Hugo -- gohugo.io</generator>
+    <language>en-us</language>
+    <lastBuildDate>Wed, 30 Sep 2026 00:00:00 -0700</lastBuildDate>
+    
+	<atom:link href="https://bhavinjawade.github.io/authors/haoqi-li/index.xml" rel="self" type="application/rss+xml" />
+    
+    
+    <item>
+      <title>Align Then Reason: A Multimodal Lip-Sync Judge for Dubbing</title>
+      <link>https://bhavinjawade.github.io/publication/align-then-reason/</link>
+      <pubDate>Wed, 30 Sep 2026 00:00:00 -0700</pubDate>
+      
+      <guid>https://bhavinjawade.github.io/publication/align-then-reason/</guid>
+      <description>Under review at a top-tier computer vision conference</description>
+    </item>
+    
+    <item>
+      <title>Louder, Longer, Livelier: Acoustic Shortcuts and Underspecified Rationales in Speech LLM Judges</title>
+      <link>https://bhavinjawade.github.io/publication/louder-longer-livelier/</link>
+      <pubDate>Tue, 29 Sep 2026 00:00:00 -0700</pubDate>
+      
+      <guid>https://bhavinjawade.github.io/publication/louder-longer-livelier/</guid>
+      <description>Submitted to a top-tier conference</description>
+    </item>
+    
+    <item>
+      <title>SpeechCritic: Learning a Diagnostic Speech Judge from Limited Human Preferences</title>
+      <link>https://bhavinjawade.github.io/publication/speechcritic/</link>
+      <pubDate>Mon, 28 Sep 2026 00:00:00 -0700</pubDate>
+      
+      <guid>https://bhavinjawade.github.io/publication/speechcritic/</guid>
+      <description>Accepted at ICLR 2027</description>
+    </item>
+    
+  </channel>
+</rss>

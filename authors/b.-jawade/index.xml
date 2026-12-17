@@ -6,10 +6,19 @@
     <description>Recent content in B. Jawade on Bhavin Jawade</description>
     <generator>Hugo -- gohugo.io</generator>
     <language>en-us</language>
-    <lastBuildDate>Thu, 12 Mar 2026 00:00:00 -0700</lastBuildDate>
+    <lastBuildDate>Thu, 02 Jul 2026 00:00:00 -0700</lastBuildDate>
     
 	<atom:link href="https://bhavinjawade.github.io/authors/b.-jawade/index.xml" rel="self" type="application/rss+xml" />
     
+    
+    <item>
+      <title>Systems and methods for automatically adding text content to generated images</title>
+      <link>https://bhavinjawade.github.io/patent/auto-text-to-images-2026/</link>
+      <pubDate>Thu, 02 Jul 2026 00:00:00 -0700</pubDate>
+      
+      <guid>https://bhavinjawade.github.io/patent/auto-text-to-images-2026/</guid>
+      <description>US Patent Application US 20260187880 A1 (Application No. US 19/543,599)</description>
+    </item>
     
     <item>
       <title>Audio-visual representation learning for lip-sync estimation through ranking augmented contrastive training</title>
