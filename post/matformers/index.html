@@ -26,6 +26,12 @@
   
   
   
+  
+  
+  
+  
+  
+  
   <meta name="description" content="Google recently released the Gemma 3n models — E4B and E2B. The models are packed with novel components and features from PLEs, ASR and AST, MobileNet-V5 for vision etc. …">
 
   
@@ -136,6 +142,7 @@
   
     
   
+  
   <meta property="twitter:card" content="summary_large_image">
   
   <meta property="twitter:site" content="@BhavinJawade">
@@ -157,7 +164,9 @@
 
   
   
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@id":"https://bhavinjawade.github.io/post/matformers/#article","@type":"BlogPosting","author":[{"@id":"https://bhavinjawade.github.io/#person","@type":"Person","name":"Bhavin Jawade","url":"https://bhavinjawade.github.io/"}],"dateModified":"2025-07-13T00:00:00Z","datePublished":"2025-07-13T00:00:00Z","description":"Google recently released the Gemma 3n models — E4B and E2B. The models are packed with novel components and features from PLEs, ASR and AST, MobileNet-V5 for vision etc. …","headline":"Understanding MatFormer - Nested Transformers for elastic inference","image":"https://bhavinjawade.github.io/post/matformers/featured.png","inLanguage":"en","mainEntityOfPage":"https://bhavinjawade.github.io/post/matformers/","publisher":{"@id":"https://bhavinjawade.github.io/#person"},"url":"https://bhavinjawade.github.io/post/matformers/","wordCount":2334},{"@id":"https://bhavinjawade.github.io/#person","@type":"Person","alumniOf":{"@type":"CollegeOrUniversity","name":"University at Buffalo, SUNY","url":"https://www.buffalo.edu/"},"description":"Bhavin Jawade, Ph.D., is a Senior Research Scientist at Netflix working on multimodal LLMs, post-training, reward modeling, and evaluation.","image":"https://bhavinjawade.github.io/img/bhavin-jawade.png","jobTitle":"Senior Research Scientist","knowsAbout":["Multimodal large language models","LLM post-training","Reward modeling","Model evaluation","Computer vision"],"name":"Bhavin Jawade","sameAs":["https://scholar.google.com/citations?hl=en\u0026user=H2HDUoUAAAAJ","https://www.linkedin.com/in/bhavinjawade","https://github.com/bhavinjawade","https://x.com/BhavinJawade","https://bhavinjawade.medium.com/"],"url":"https://bhavinjawade.github.io/","worksFor":{"@type":"Organization","name":"Netflix","url":"https://research.netflix.com/"}},{"@id":"https://bhavinjawade.github.io/post/matformers/#breadcrumb","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","item":"https://bhavinjawade.github.io/","name":"Home","position":1},{"@type":"ListItem","item":"https://bhavinjawade.github.io/post/","name":"Posts","position":2},{"@type":"ListItem","item":"https://bhavinjawade.github.io/post/matformers/","name":"Understanding MatFormer - Nested Transformers for elastic inference","position":3}]}]}</script>
+
+  
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@id":"https://bhavinjawade.github.io/post/matformers/#article","@type":"BlogPosting","author":[{"@id":"https://bhavinjawade.github.io/#person","@type":"Person","name":"Bhavin Jawade","url":"https://bhavinjawade.github.io/"}],"dateModified":"2025-07-13T00:00:00Z","datePublished":"2025-07-13T00:00:00Z","description":"Google recently released the Gemma 3n models — E4B and E2B. The models are packed with novel components and features from PLEs, ASR and AST, MobileNet-V5 for vision etc. …","headline":"Understanding MatFormer - Nested Transformers for elastic inference","image":"https://bhavinjawade.github.io/post/matformers/featured.png","inLanguage":"en","mainEntityOfPage":"https://bhavinjawade.github.io/post/matformers/","publisher":{"@id":"https://bhavinjawade.github.io/#person"},"url":"https://bhavinjawade.github.io/post/matformers/","wordCount":2334},{"@id":"https://bhavinjawade.github.io/#person","@type":"Person","alternateName":"bhavinjawade","alumniOf":{"@type":"CollegeOrUniversity","name":"University at Buffalo, SUNY","url":"https://www.buffalo.edu/"},"award":["IJCB 2023 Best Paper Award","Graduate Leadership Award (2023)","Russell Agrusa Research Innovation Award (2021)"],"description":"Bhavin Jawade, Ph.D., is a Senior Research Scientist at Netflix. He develops and evaluates multimodal AI for translation, dubbing, and subtitling.","familyName":"Jawade","givenName":"Bhavin","honorificSuffix":"Ph.D.","image":"https://bhavinjawade.github.io/img/bhavin-jawade.png","jobTitle":"Senior Research Scientist","knowsAbout":["Multimodal large language models","LLM post-training","Reward modeling","Speech evaluation","Computer vision","Multimodal contrastive learning"],"mainEntityOfPage":{"@id":"https://bhavinjawade.github.io/#profile"},"name":"Bhavin Jawade","sameAs":["https://scholar.google.com/citations?hl=en\u0026user=H2HDUoUAAAAJ","https://orcid.org/0009-0008-6059-5364","https://dblp.org/pid/310/1267.html","https://openreview.net/profile?id=~Bhavin_Jawade1","https://www.linkedin.com/in/bhavinjawade","https://github.com/bhavinjawade","https://x.com/BhavinJawade","https://bhavinjawade.medium.com/","https://bhavinjawade.substack.com/"],"url":"https://bhavinjawade.github.io/","worksFor":{"@type":"Organization","name":"Netflix","url":"https://research.netflix.com/"}},{"@id":"https://bhavinjawade.github.io/post/matformers/#breadcrumb","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","item":"https://bhavinjawade.github.io/","name":"Home","position":1},{"@type":"ListItem","item":"https://bhavinjawade.github.io/post/","name":"Posts","position":2},{"@type":"ListItem","item":"https://bhavinjawade.github.io/post/matformers/","name":"Understanding MatFormer - Nested Transformers for elastic inference","position":3}]}]}</script>
   
   <meta name="robots" content="max-image-preview:large">
   
@@ -343,25 +352,6 @@
         
 
         <li class="nav-item">
-          <a class="nav-link" href="/tutorial/">
-            
-            <span>Tutorials</span>
-            
-          </a>
-        </li>
-
-        
-        
-
-        
-
-        
-        
-        
-          
-        
-
-        <li class="nav-item">
           <a class="nav-link" href="/#contact">
             
             <span>Contact</span>
@@ -378,10 +368,12 @@
         
         
           
+            
+          
         
 
         <li class="nav-item">
-          <a class="nav-link" href="/files/bhavin_jawade_cv.pdf">
+          <a class="nav-link" href="/files/Bhavin_Jawade_CV.pdf" target="_blank" rel="noopener">
             
             <span>Resume</span>
             
@@ -465,21 +457,7 @@
   
   
   <div>
-    
-
-
-
-  <span itemscope itemprop="author" itemtype="http://schema.org/Person">
-      <span itemprop="name">
-        
-
-      
-      
-      <a href="">Bhavin Jawade</a></span></span>
-  
-
-
-
+    <span itemscope itemprop="author" itemtype="https://schema.org/Person" itemid="https://bhavinjawade.github.io/#person"><a itemprop="url" rel="author" href="/"><span itemprop="name">Bhavin Jawade</span></a></span>
   </div>
   
   
@@ -608,21 +586,7 @@
   
   
   <div>
-    
-
-
-
-  <span itemscope itemprop="author" itemtype="http://schema.org/Person">
-      <span itemprop="name">
-        
-
-      
-      
-      <a href="">Bhavin Jawade</a></span></span>
-  
-
-
-
+    <span itemscope itemprop="author" itemtype="https://schema.org/Person" itemid="https://bhavinjawade.github.io/#person"><a itemprop="url" rel="author" href="/"><span itemprop="name">Bhavin Jawade</span></a></span>
   </div>
   
   
@@ -838,24 +802,33 @@
     </div>
 
     
-
-
 <div class="article-tags">
   
-  <a class="badge badge-light" href="/tags/architecture/">Architecture</a>
+    
+      <a class="badge badge-light" href="/tags/architecture/">Architecture</a>
+    
   
-  <a class="badge badge-light" href="">Machine Learning</a>
+    
+      <a class="badge badge-light" href="/tags/machine-learning/">Machine Learning</a>
+    
   
-  <a class="badge badge-light" href="">Deep Learning</a>
+    
+      <a class="badge badge-light" href="/tags/deep-learning/">Deep Learning</a>
+    
   
-  <a class="badge badge-light" href="/tags/llm/">LLM</a>
+    
+      <a class="badge badge-light" href="/tags/llm/">LLM</a>
+    
   
-  <a class="badge badge-light" href="/tags/transformers/">Transformers</a>
+    
+      <a class="badge badge-light" href="/tags/transformers/">Transformers</a>
+    
   
-  <a class="badge badge-light" href="/tags/ai/">AI</a>
+    
+      <a class="badge badge-light" href="/tags/ai/">AI</a>
+    
   
 </div>
-
 
 
 
@@ -890,7 +863,7 @@
           
           <li><a href="/post/selfextend/">Tuning-Free Longer Context Lengths For LLMs — A Review of Self-Extend (LLM Maybe LongLM)</a></li>
           
-          <li><a href="/post/gqa/">Demystifying GQA — Grouped Query Attention for Efficient LLM Pre-training</a></li>
+          <li><a href="/post/gqa/">Grouped Query Attention (GQA) Explained</a></li>
           
           <li><a href="/post/lora/">Understanding LoRA — Low Rank Adaptation For Finetuning Large Models</a></li>
           

@@ -26,7 +26,13 @@
   
   
   
-  <meta name="description" content="The article explores Grouped Query Attention (GQA), an efficient pre-training strategy for large language models (LLMs) like LLaMA-2 and Mistral7B. It describes GQA as a …">
+  
+  
+  
+  
+  
+  
+  <meta name="description" content="How does grouped query attention (GQA) reduce the KV cache? Compare GQA, multi-head attention (MHA), and multi-query attention (MQA) with a 32-head example.">
 
   
   <link rel="alternate" hreflang="en-us" href="https://bhavinjawade.github.io/post/gqa/">
@@ -136,6 +142,7 @@
   
     
   
+  
   <meta property="twitter:card" content="summary_large_image">
   
   <meta property="twitter:site" content="@BhavinJawade">
@@ -143,26 +150,28 @@
   
   <meta property="og:site_name" content="Bhavin Jawade">
   <meta property="og:url" content="https://bhavinjawade.github.io/post/gqa/">
-  <meta property="og:title" content="Demystifying GQA — Grouped Query Attention for Efficient LLM Pre-training | Bhavin Jawade">
-  <meta property="og:description" content="The article explores Grouped Query Attention (GQA), an efficient pre-training strategy for large language models (LLMs) like LLaMA-2 and Mistral7B. It describes GQA as a …"><meta property="og:image" content="https://bhavinjawade.github.io/post/gqa/featured.png">
+  <meta property="og:title" content="Grouped Query Attention (GQA) Explained | Bhavin Jawade">
+  <meta property="og:description" content="How does grouped query attention (GQA) reduce the KV cache? Compare GQA, multi-head attention (MHA), and multi-query attention (MQA) with a 32-head example."><meta property="og:image" content="https://bhavinjawade.github.io/post/gqa/featured.png">
   <meta property="og:type" content="article">
   <meta property="og:locale" content="en-us">
   
   <meta property="article:published_time" content="2023-12-15T00:00:00&#43;00:00">
   
-  <meta property="article:modified_time" content="2023-12-15T00:00:00&#43;00:00">
+  <meta property="article:modified_time" content="2026-12-23T02:33:18-08:00">
   
 
   
 
   
   
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@id":"https://bhavinjawade.github.io/post/gqa/#article","@type":"BlogPosting","author":[{"@id":"https://bhavinjawade.github.io/#person","@type":"Person","name":"Bhavin Jawade","url":"https://bhavinjawade.github.io/"}],"dateModified":"2023-12-15T00:00:00Z","datePublished":"2023-12-15T00:00:00Z","description":"The article explores Grouped Query Attention (GQA), an efficient pre-training strategy for large language models (LLMs) like LLaMA-2 and Mistral7B. It describes GQA as a …","headline":"Demystifying GQA — Grouped Query Attention for Efficient LLM Pre-training","image":"https://bhavinjawade.github.io/post/gqa/featured.png","inLanguage":"en","mainEntityOfPage":"https://bhavinjawade.github.io/post/gqa/","publisher":{"@id":"https://bhavinjawade.github.io/#person"},"url":"https://bhavinjawade.github.io/post/gqa/","wordCount":773},{"@id":"https://bhavinjawade.github.io/#person","@type":"Person","alumniOf":{"@type":"CollegeOrUniversity","name":"University at Buffalo, SUNY","url":"https://www.buffalo.edu/"},"description":"Bhavin Jawade, Ph.D., is a Senior Research Scientist at Netflix working on multimodal LLMs, post-training, reward modeling, and evaluation.","image":"https://bhavinjawade.github.io/img/bhavin-jawade.png","jobTitle":"Senior Research Scientist","knowsAbout":["Multimodal large language models","LLM post-training","Reward modeling","Model evaluation","Computer vision"],"name":"Bhavin Jawade","sameAs":["https://scholar.google.com/citations?hl=en\u0026user=H2HDUoUAAAAJ","https://www.linkedin.com/in/bhavinjawade","https://github.com/bhavinjawade","https://x.com/BhavinJawade","https://bhavinjawade.medium.com/"],"url":"https://bhavinjawade.github.io/","worksFor":{"@type":"Organization","name":"Netflix","url":"https://research.netflix.com/"}},{"@id":"https://bhavinjawade.github.io/post/gqa/#breadcrumb","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","item":"https://bhavinjawade.github.io/","name":"Home","position":1},{"@type":"ListItem","item":"https://bhavinjawade.github.io/post/","name":"Posts","position":2},{"@type":"ListItem","item":"https://bhavinjawade.github.io/post/gqa/","name":"Demystifying GQA — Grouped Query Attention for Efficient LLM Pre-training","position":3}]}]}</script>
+
+  
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@id":"https://bhavinjawade.github.io/post/gqa/#article","@type":"BlogPosting","author":[{"@id":"https://bhavinjawade.github.io/#person","@type":"Person","name":"Bhavin Jawade","url":"https://bhavinjawade.github.io/"}],"dateModified":"2026-12-23T02:33:18-08:00","datePublished":"2023-12-15T00:00:00Z","description":"How does grouped query attention (GQA) reduce the KV cache? Compare GQA, multi-head attention (MHA), and multi-query attention (MQA) with a 32-head example.","headline":"Grouped Query Attention (GQA) Explained","image":"https://bhavinjawade.github.io/post/gqa/featured.png","inLanguage":"en","mainEntityOfPage":"https://bhavinjawade.github.io/post/gqa/","publisher":{"@id":"https://bhavinjawade.github.io/#person"},"url":"https://bhavinjawade.github.io/post/gqa/","wordCount":775},{"@id":"https://bhavinjawade.github.io/#person","@type":"Person","alternateName":"bhavinjawade","alumniOf":{"@type":"CollegeOrUniversity","name":"University at Buffalo, SUNY","url":"https://www.buffalo.edu/"},"award":["IJCB 2023 Best Paper Award","Graduate Leadership Award (2023)","Russell Agrusa Research Innovation Award (2021)"],"description":"Bhavin Jawade, Ph.D., is a Senior Research Scientist at Netflix. He develops and evaluates multimodal AI for translation, dubbing, and subtitling.","familyName":"Jawade","givenName":"Bhavin","honorificSuffix":"Ph.D.","image":"https://bhavinjawade.github.io/img/bhavin-jawade.png","jobTitle":"Senior Research Scientist","knowsAbout":["Multimodal large language models","LLM post-training","Reward modeling","Speech evaluation","Computer vision","Multimodal contrastive learning"],"mainEntityOfPage":{"@id":"https://bhavinjawade.github.io/#profile"},"name":"Bhavin Jawade","sameAs":["https://scholar.google.com/citations?hl=en\u0026user=H2HDUoUAAAAJ","https://orcid.org/0009-0008-6059-5364","https://dblp.org/pid/310/1267.html","https://openreview.net/profile?id=~Bhavin_Jawade1","https://www.linkedin.com/in/bhavinjawade","https://github.com/bhavinjawade","https://x.com/BhavinJawade","https://bhavinjawade.medium.com/","https://bhavinjawade.substack.com/"],"url":"https://bhavinjawade.github.io/","worksFor":{"@type":"Organization","name":"Netflix","url":"https://research.netflix.com/"}},{"@id":"https://bhavinjawade.github.io/post/gqa/#breadcrumb","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","item":"https://bhavinjawade.github.io/","name":"Home","position":1},{"@type":"ListItem","item":"https://bhavinjawade.github.io/post/","name":"Posts","position":2},{"@type":"ListItem","item":"https://bhavinjawade.github.io/post/gqa/","name":"Grouped Query Attention (GQA) Explained","position":3}]}]}</script>
   
   <meta name="robots" content="max-image-preview:large">
   
 
-  <title>Demystifying GQA — Grouped Query Attention for Efficient LLM Pre-training | Bhavin Jawade</title>
+  <title>Grouped Query Attention (GQA) Explained | Bhavin Jawade</title>
 
 </head>
 <body id="top" data-spy="scroll" data-target="#TableOfContents" data-offset="71" >
@@ -343,25 +352,6 @@
         
 
         <li class="nav-item">
-          <a class="nav-link" href="/tutorial/">
-            
-            <span>Tutorials</span>
-            
-          </a>
-        </li>
-
-        
-        
-
-        
-
-        
-        
-        
-          
-        
-
-        <li class="nav-item">
           <a class="nav-link" href="/#contact">
             
             <span>Contact</span>
@@ -378,10 +368,12 @@
         
         
           
+            
+          
         
 
         <li class="nav-item">
-          <a class="nav-link" href="/files/bhavin_jawade_cv.pdf">
+          <a class="nav-link" href="/files/Bhavin_Jawade_CV.pdf" target="_blank" rel="noopener">
             
             <span>Resume</span>
             
@@ -445,10 +437,10 @@
   <div class="row">
     <div class="col-6">
       <div class="split-header-content">
-        <h1 itemprop="name">Demystifying GQA — Grouped Query Attention for Efficient LLM Pre-training</h1>
+        <h1 itemprop="name">Grouped Query Attention (GQA) Explained</h1>
 
         
-        <p class="page-subtitle">The variant of multi-head attention powering LLMs like LLaMA-2, Mistral7B, etc.</p>
+        <p class="page-subtitle">How sharing keys and values changes the memory cost of LLM inference</p>
         
 
         
@@ -456,7 +448,7 @@
 
 
 <meta content="2023-12-15 00:00:00 &#43;0000 UTC" itemprop="datePublished">
-<meta content="2023-12-15 00:00:00 &#43;0000 UTC" itemprop="dateModified">
+<meta content="2026-12-23 02:33:18 -0800 PST" itemprop="dateModified">
 
 <div class="article-metadata">
 
@@ -465,22 +457,7 @@
   
   
   <div>
-    
-
-
-
-  <span itemscope itemprop="author" itemtype="http://schema.org/Person">
-      <span itemprop="name">
-        
-
-      
-      
-      
-        <a href="/authors/admin/">Bhavin Jawade</a></span></span>
-  
-
-
-
+    <span itemscope itemprop="author" itemtype="https://schema.org/Person" itemid="https://bhavinjawade.github.io/#person"><a itemprop="url" rel="author" href="/"><span itemprop="name">Bhavin Jawade</span></a></span>
   </div>
   
   
@@ -490,8 +467,10 @@
     
     
       
+          Last updated on
+      
     
-    <time>Dec 15, 2023</time>
+    <time>Dec 23, 2026</time>
   </span>
   
 
@@ -541,7 +520,7 @@
   <ul class="share">
     <li>
       <a class="twitter"
-         href="https://twitter.com/intent/tweet?text=Demystifying%20GQA%20%e2%80%94%20Grouped%20Query%20Attention%20for%20Efficient%20LLM%20Pre-training&amp;url=https%3a%2f%2fbhavinjawade.github.io%2fpost%2fgqa%2f"
+         href="https://twitter.com/intent/tweet?text=Grouped%20Query%20Attention%20%28GQA%29%20Explained&amp;url=https%3a%2f%2fbhavinjawade.github.io%2fpost%2fgqa%2f"
          target="_blank" rel="noopener">
         <i class="fab fa-twitter"></i>
       </a>
@@ -555,21 +534,21 @@
     </li>
     <li>
       <a class="linkedin"
-         href="https://www.linkedin.com/shareArticle?mini=true&amp;url=https%3a%2f%2fbhavinjawade.github.io%2fpost%2fgqa%2f&amp;title=Demystifying%20GQA%20%e2%80%94%20Grouped%20Query%20Attention%20for%20Efficient%20LLM%20Pre-training"
+         href="https://www.linkedin.com/shareArticle?mini=true&amp;url=https%3a%2f%2fbhavinjawade.github.io%2fpost%2fgqa%2f&amp;title=Grouped%20Query%20Attention%20%28GQA%29%20Explained"
          target="_blank" rel="noopener">
         <i class="fab fa-linkedin-in"></i>
       </a>
     </li>
     <li>
       <a class="weibo"
-         href="http://service.weibo.com/share/share.php?url=https%3a%2f%2fbhavinjawade.github.io%2fpost%2fgqa%2f&amp;title=Demystifying%20GQA%20%e2%80%94%20Grouped%20Query%20Attention%20for%20Efficient%20LLM%20Pre-training"
+         href="http://service.weibo.com/share/share.php?url=https%3a%2f%2fbhavinjawade.github.io%2fpost%2fgqa%2f&amp;title=Grouped%20Query%20Attention%20%28GQA%29%20Explained"
          target="_blank" rel="noopener">
         <i class="fab fa-weibo"></i>
       </a>
     </li>
     <li>
       <a class="email"
-         href="mailto:?subject=Demystifying%20GQA%20%e2%80%94%20Grouped%20Query%20Attention%20for%20Efficient%20LLM%20Pre-training&amp;body=https%3a%2f%2fbhavinjawade.github.io%2fpost%2fgqa%2f">
+         href="mailto:?subject=Grouped%20Query%20Attention%20%28GQA%29%20Explained&amp;body=https%3a%2f%2fbhavinjawade.github.io%2fpost%2fgqa%2f">
         <i class="fas fa-envelope"></i>
       </a>
     </li>
@@ -589,10 +568,10 @@
 </div>
 
 <div class="article-container d-xl-none">
-  <h1 itemprop="name">Demystifying GQA — Grouped Query Attention for Efficient LLM Pre-training</h1>
+  <h1 itemprop="name">Grouped Query Attention (GQA) Explained</h1>
 
   
-  <p class="page-subtitle">The variant of multi-head attention powering LLMs like LLaMA-2, Mistral7B, etc.</p>
+  <p class="page-subtitle">How sharing keys and values changes the memory cost of LLM inference</p>
   
 
   
@@ -600,7 +579,7 @@
 
 
 <meta content="2023-12-15 00:00:00 &#43;0000 UTC" itemprop="datePublished">
-<meta content="2023-12-15 00:00:00 &#43;0000 UTC" itemprop="dateModified">
+<meta content="2026-12-23 02:33:18 -0800 PST" itemprop="dateModified">
 
 <div class="article-metadata">
 
@@ -609,22 +588,7 @@
   
   
   <div>
-    
-
-
-
-  <span itemscope itemprop="author" itemtype="http://schema.org/Person">
-      <span itemprop="name">
-        
-
-      
-      
-      
-        <a href="/authors/admin/">Bhavin Jawade</a></span></span>
-  
-
-
-
+    <span itemscope itemprop="author" itemtype="https://schema.org/Person" itemid="https://bhavinjawade.github.io/#person"><a itemprop="url" rel="author" href="/"><span itemprop="name">Bhavin Jawade</span></a></span>
   </div>
   
   
@@ -634,8 +598,10 @@
     
     
       
+          Last updated on
+      
     
-    <time>Dec 15, 2023</time>
+    <time>Dec 23, 2026</time>
   </span>
   
 
@@ -662,7 +628,7 @@
   <ul class="share">
     <li>
       <a class="twitter"
-         href="https://twitter.com/intent/tweet?text=Demystifying%20GQA%20%e2%80%94%20Grouped%20Query%20Attention%20for%20Efficient%20LLM%20Pre-training&amp;url=https%3a%2f%2fbhavinjawade.github.io%2fpost%2fgqa%2f"
+         href="https://twitter.com/intent/tweet?text=Grouped%20Query%20Attention%20%28GQA%29%20Explained&amp;url=https%3a%2f%2fbhavinjawade.github.io%2fpost%2fgqa%2f"
          target="_blank" rel="noopener">
         <i class="fab fa-twitter"></i>
       </a>
@@ -676,21 +642,21 @@
     </li>
     <li>
       <a class="linkedin"
-         href="https://www.linkedin.com/shareArticle?mini=true&amp;url=https%3a%2f%2fbhavinjawade.github.io%2fpost%2fgqa%2f&amp;title=Demystifying%20GQA%20%e2%80%94%20Grouped%20Query%20Attention%20for%20Efficient%20LLM%20Pre-training"
+         href="https://www.linkedin.com/shareArticle?mini=true&amp;url=https%3a%2f%2fbhavinjawade.github.io%2fpost%2fgqa%2f&amp;title=Grouped%20Query%20Attention%20%28GQA%29%20Explained"
          target="_blank" rel="noopener">
         <i class="fab fa-linkedin-in"></i>
       </a>
     </li>
     <li>
       <a class="weibo"
-         href="http://service.weibo.com/share/share.php?url=https%3a%2f%2fbhavinjawade.github.io%2fpost%2fgqa%2f&amp;title=Demystifying%20GQA%20%e2%80%94%20Grouped%20Query%20Attention%20for%20Efficient%20LLM%20Pre-training"
+         href="http://service.weibo.com/share/share.php?url=https%3a%2f%2fbhavinjawade.github.io%2fpost%2fgqa%2f&amp;title=Grouped%20Query%20Attention%20%28GQA%29%20Explained"
          target="_blank" rel="noopener">
         <i class="fab fa-weibo"></i>
       </a>
     </li>
     <li>
       <a class="email"
-         href="mailto:?subject=Demystifying%20GQA%20%e2%80%94%20Grouped%20Query%20Attention%20for%20Efficient%20LLM%20Pre-training&amp;body=https%3a%2f%2fbhavinjawade.github.io%2fpost%2fgqa%2f">
+         href="mailto:?subject=Grouped%20Query%20Attention%20%28GQA%29%20Explained&amp;body=https%3a%2f%2fbhavinjawade.github.io%2fpost%2fgqa%2f">
         <i class="fas fa-envelope"></i>
       </a>
     </li>
@@ -727,11 +693,9 @@
   <div class="article-container">
 
     <div class="article-style" itemprop="articleBody">
-      <p><strong>Before we get started</strong><br>
-<strong>Read this article on</strong> <a href="https://towardsdatascience.com/demystifying-gqa-grouped-query-attention-3fb97b678e4a">Towards Data Science</a><br>
-<strong>Follow me on medium:</strong> <a href="https://bhavinjawade.medium.com/">https://bhavinjawade.medium.com/</a></p>
-<h2 id="introduction">Introduction</h2>
-<p>In the previous article on training large-scale models, we looked at LoRA. In this article, we will examine another strategy adopted by different large language models for efficient training — Grouped Query Attention (GQA). In short, Grouped Query Attention (GQA) is a generalization of multi-head attention (MHA) and multi-query attention (MQA) — with each of them being a special case of GQA. Therefore, before we dive into Grouped Query Attention, let’s revisit traditional multi-head attention proposed by Vaswani et al. in the seminal “Attention is All You Need” paper. Following that, we will explore Multi-query attention and how it addresses challenges with MHA. Finally, we will answer the questions “What is GQA?” and “How does it give us the best of both worlds?”</p>
+      <p><strong>Grouped query attention (GQA)</strong> divides query heads into groups. Within a group, every query head shares the same key and value heads. That reduces the amount of data a language model needs to cache and read as it generates each new token.</p>
+<p>Consider a layer with <strong>32 query heads</strong>. With standard multi-head attention (MHA), it stores 32 sets of keys and values for each token. With GQA in eight groups of four, it stores eight sets. At the same head size, sequence length, and precision, the key-value (KV) cache for this layer is <strong>one quarter the size</strong>. Multi-query attention (MQA) takes sharing all the way to a single set for all 32 heads.</p>
+<p>To see what changes inside the model, let’s start with how a single attention head works.</p>
 <h2 id="multi-head-attention">Multi-head Attention</h2>
 <p>Multi-head attention is a critical component of Transformer models, enabling them to efficiently process and understand complex sequences in tasks like language translation, summarization, and more. To grasp its intricacies, we must delve into the mathematical underpinnings and understand how multiple heads in the attention mechanism function.</p>
 <p>The basic attention mechanism computes a weighted sum of values, with weights dependent on a query and a set of keys. Mathematically, this is expressed as:</p>
@@ -743,9 +707,7 @@ $$</p>
 <p>Multi-head attention employs multiple ‘heads’ of attention layers, enabling the model to attend to information from different representation subspaces. In each head, there is an independent set of linear layers (projection matrices) for the query, key, and values (this is an important point that we will revisit in GQA). For each head (numbered h):</p>
 <p>$$
 headʰ = Attention(Q.Wqʰ,K.Wkʰ,V.Wvʰ)
-$$
-shell
-Copy code</p>
+$$</p>
 <h3 id="concatenating-head-outputs">Concatenating Head Outputs</h3>
 <p>The outputs of the individual heads are concatenated and then linearly transformed.</p>
 <p>$$
@@ -776,26 +738,34 @@ $$</p>
 <li><a href="https://arxiv.org/abs/1911.02150">MQA: Fast Transformer Decoding: One Write-Head is All You Need</a></li>
 <li><a href="https://arxiv.org/abs/1706.03762">MHA: Attention is all you need</a></li>
 </ol>
+<p>This article is also available on <a href="https://towardsdatascience.com/demystifying-gqa-grouped-query-attention-3fb97b678e4a">Towards Data Science</a>. You can follow my writing on <a href="https://bhavinjawade.medium.com/">Medium</a>.</p>
 
     </div>
 
     
-
-
 <div class="article-tags">
   
-  <a class="badge badge-light" href="/tags/bigdata/">Bigdata</a>
+    
+      <a class="badge badge-light" href="/tags/bigdata/">Bigdata</a>
+    
   
-  <a class="badge badge-light" href="">Machine Learning</a>
+    
+      <a class="badge badge-light" href="/tags/machine-learning/">Machine Learning</a>
+    
   
-  <a class="badge badge-light" href="">Deep Learning</a>
+    
+      <a class="badge badge-light" href="/tags/deep-learning/">Deep Learning</a>
+    
   
-  <a class="badge badge-light" href="/tags/opensource/">Opensource</a>
+    
+      <a class="badge badge-light" href="/tags/opensource/">Opensource</a>
+    
   
-  <a class="badge badge-light" href="/tags/llm/">LLM</a>
+    
+      <a class="badge badge-light" href="/tags/llm/">LLM</a>
+    
   
 </div>
-
 
 
 
@@ -819,14 +789,15 @@ $$</p>
 
 
 
-<div class="media author-card" itemscope itemtype="http://schema.org/Person">
+
+<div class="media author-card" itemscope itemtype="https://schema.org/Person" itemid="https://bhavinjawade.github.io/#person">
   
   
-  <img class="portrait mr-3" src="/author/admin/avatar_11_huf1e191aac5c1b707a6496a879e870233_107867_250x250_fill_lanczos_center_2.png" itemprop="image" alt="Avatar">
+  <img class="portrait mr-3" src="/author/admin/avatar_11_huf1e191aac5c1b707a6496a879e870233_107867_250x250_fill_lanczos_center_2.png" itemprop="image" alt="Bhavin Jawade">
   
 
   <div class="media-body">
-    <h5 class="card-title" itemprop="name"><a href="/authors/admin">Bhavin Jawade</a></h5>
+    <h5 class="card-title" itemprop="name"><a href="/">Bhavin Jawade</a></h5>
     <h6 class="card-subtitle">Senior Research Scientist @ Netflix</h6>
     <p class="card-text" itemprop="description">Senior Research Scientist at Netflix working on multimodal LLMs, post-training, reward modeling, and evaluation.</p>
     <ul class="network-icon" aria-hidden="true">
@@ -843,7 +814,7 @@ $$</p>
         
       
       <li>
-        <a itemprop="sameAs" href="/#contact" >
+        <a  href="/#contact" >
           <i class="fas fa-envelope"></i>
         </a>
       </li>
@@ -860,7 +831,7 @@ $$</p>
         
       
       <li>
-        <a itemprop="sameAs" href="https://twitter.com/bhavinjawade" target="_blank" rel="noopener">
+        <a itemprop="sameAs" href="https://x.com/BhavinJawade" target="_blank" rel="noopener">
           <i class="fab fa-twitter"></i>
         </a>
       </li>

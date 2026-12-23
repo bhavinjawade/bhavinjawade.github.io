@@ -21,12 +21,12 @@
     </item>
     
     <item>
-      <title>Demystifying GQA — Grouped Query Attention for Efficient LLM Pre-training</title>
+      <title>Grouped Query Attention (GQA) Explained</title>
       <link>https://bhavinjawade.github.io/post/gqa/</link>
       <pubDate>Fri, 15 Dec 2023 00:00:00 +0000</pubDate>
       
       <guid>https://bhavinjawade.github.io/post/gqa/</guid>
-      <description>The article explores Grouped Query Attention (GQA), an efficient pre-training strategy for large language models (LLMs) like LLaMA-2 and Mistral7B. It describes GQA as a hybrid of multi-head attention (MHA) and multi-query attention (MQA), providing a balance between computational efficiency and model quality. The article also discusses the challenges of MHA, such as memory bandwidth, and how GQA addresses these by grouping query heads to optimize training and inference in large-scale models.</description>
+      <description>Grouped query attention lets several query heads share keys and values. Learn how this changes memory use during inference and how GQA relates to MHA and MQA.</description>
     </item>
     
     <item>
@@ -116,9 +116,9 @@
       <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
       
       <guid>https://bhavinjawade.github.io/author/admin/</guid>
-      <description>I am a Senior Research Scientist at Netflix, working on multimodal LLMs, post-training, and evaluation for translation, dubbing, and subtitling.
-I develop reward models, synthetic data training pipelines, verifiable rewards, and novel post-training strategies to improve model quality. My work connects multimodal research with production systems that help bring stories to audiences across languages.
-Selected Research Google Scholar CV Contact  I earned my Ph.D. in Computer Science at the University at Buffalo, advised by Dr.</description>
+      <description>I’m a Senior Research Scientist at Netflix. I work on multimodal large language models for translation, dubbing, and subtitling.
+I develop reward models, synthetic data training pipelines, verifiable rewards, and novel post-training strategies for these models. In SpeechCritic, we study how a model can explain why one dub sounds better than another. In Align Then Reason, we ask whether a line of dialogue matches the speaker’s lip movements.
+Selected Research Google Scholar CV Contact  I earned my Ph.</description>
     </item>
     
   </channel>

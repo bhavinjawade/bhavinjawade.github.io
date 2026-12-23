@@ -39,12 +39,12 @@
     </item>
     
     <item>
-      <title>Demystifying GQA — Grouped Query Attention for Efficient LLM Pre-training</title>
+      <title>Grouped Query Attention (GQA) Explained</title>
       <link>https://bhavinjawade.github.io/post/gqa/</link>
       <pubDate>Fri, 15 Dec 2023 00:00:00 +0000</pubDate>
       
       <guid>https://bhavinjawade.github.io/post/gqa/</guid>
-      <description>The article explores Grouped Query Attention (GQA), an efficient pre-training strategy for large language models (LLMs) like LLaMA-2 and Mistral7B. It describes GQA as a hybrid of multi-head attention (MHA) and multi-query attention (MQA), providing a balance between computational efficiency and model quality. The article also discusses the challenges of MHA, such as memory bandwidth, and how GQA addresses these by grouping query heads to optimize training and inference in large-scale models.</description>
+      <description>Grouped query attention lets several query heads share keys and values. Learn how this changes memory use during inference and how GQA relates to MHA and MQA.</description>
     </item>
     
     <item>

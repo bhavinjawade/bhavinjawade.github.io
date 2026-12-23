@@ -26,6 +26,12 @@
   
   
   
+  
+  
+  
+  
+  
+  
   <meta name="description" content="Using Viola Jones algorithm to detect objects in realtime">
 
   
@@ -136,6 +142,7 @@
   
     
   
+  
   <meta property="twitter:card" content="summary_large_image">
   
   <meta property="twitter:site" content="@BhavinJawade">
@@ -157,7 +164,9 @@
 
   
   
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@id":"https://bhavinjawade.github.io/post/haarcascade/#article","@type":"BlogPosting","author":[{"@id":"https://bhavinjawade.github.io/#person","@type":"Person","name":"Bhavin Jawade","url":"https://bhavinjawade.github.io/"}],"dateModified":"2018-12-13T00:00:00-08:00","datePublished":"2018-11-20T00:00:00-08:00","description":"Using Viola Jones algorithm to detect objects in realtime","headline":"Training HaarCascade Model on Microsoft Azure.","image":"https://bhavinjawade.github.io/post/haarcascade/featured.png","inLanguage":"en","mainEntityOfPage":"https://bhavinjawade.github.io/post/haarcascade/","publisher":{"@id":"https://bhavinjawade.github.io/#person"},"url":"https://bhavinjawade.github.io/post/haarcascade/","wordCount":946},{"@id":"https://bhavinjawade.github.io/#person","@type":"Person","alumniOf":{"@type":"CollegeOrUniversity","name":"University at Buffalo, SUNY","url":"https://www.buffalo.edu/"},"description":"Bhavin Jawade, Ph.D., is a Senior Research Scientist at Netflix working on multimodal LLMs, post-training, reward modeling, and evaluation.","image":"https://bhavinjawade.github.io/img/bhavin-jawade.png","jobTitle":"Senior Research Scientist","knowsAbout":["Multimodal large language models","LLM post-training","Reward modeling","Model evaluation","Computer vision"],"name":"Bhavin Jawade","sameAs":["https://scholar.google.com/citations?hl=en\u0026user=H2HDUoUAAAAJ","https://www.linkedin.com/in/bhavinjawade","https://github.com/bhavinjawade","https://x.com/BhavinJawade","https://bhavinjawade.medium.com/"],"url":"https://bhavinjawade.github.io/","worksFor":{"@type":"Organization","name":"Netflix","url":"https://research.netflix.com/"}},{"@id":"https://bhavinjawade.github.io/post/haarcascade/#breadcrumb","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","item":"https://bhavinjawade.github.io/","name":"Home","position":1},{"@type":"ListItem","item":"https://bhavinjawade.github.io/post/","name":"Posts","position":2},{"@type":"ListItem","item":"https://bhavinjawade.github.io/post/haarcascade/","name":"Training HaarCascade Model on Microsoft Azure.","position":3}]}]}</script>
+
+  
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@id":"https://bhavinjawade.github.io/post/haarcascade/#article","@type":"BlogPosting","author":[{"@id":"https://bhavinjawade.github.io/#person","@type":"Person","name":"Bhavin Jawade","url":"https://bhavinjawade.github.io/"}],"dateModified":"2018-12-13T00:00:00-08:00","datePublished":"2018-11-20T00:00:00-08:00","description":"Using Viola Jones algorithm to detect objects in realtime","headline":"Training HaarCascade Model on Microsoft Azure.","image":"https://bhavinjawade.github.io/post/haarcascade/featured.png","inLanguage":"en","mainEntityOfPage":"https://bhavinjawade.github.io/post/haarcascade/","publisher":{"@id":"https://bhavinjawade.github.io/#person"},"url":"https://bhavinjawade.github.io/post/haarcascade/","wordCount":946},{"@id":"https://bhavinjawade.github.io/#person","@type":"Person","alternateName":"bhavinjawade","alumniOf":{"@type":"CollegeOrUniversity","name":"University at Buffalo, SUNY","url":"https://www.buffalo.edu/"},"award":["IJCB 2023 Best Paper Award","Graduate Leadership Award (2023)","Russell Agrusa Research Innovation Award (2021)"],"description":"Bhavin Jawade, Ph.D., is a Senior Research Scientist at Netflix. He develops and evaluates multimodal AI for translation, dubbing, and subtitling.","familyName":"Jawade","givenName":"Bhavin","honorificSuffix":"Ph.D.","image":"https://bhavinjawade.github.io/img/bhavin-jawade.png","jobTitle":"Senior Research Scientist","knowsAbout":["Multimodal large language models","LLM post-training","Reward modeling","Speech evaluation","Computer vision","Multimodal contrastive learning"],"mainEntityOfPage":{"@id":"https://bhavinjawade.github.io/#profile"},"name":"Bhavin Jawade","sameAs":["https://scholar.google.com/citations?hl=en\u0026user=H2HDUoUAAAAJ","https://orcid.org/0009-0008-6059-5364","https://dblp.org/pid/310/1267.html","https://openreview.net/profile?id=~Bhavin_Jawade1","https://www.linkedin.com/in/bhavinjawade","https://github.com/bhavinjawade","https://x.com/BhavinJawade","https://bhavinjawade.medium.com/","https://bhavinjawade.substack.com/"],"url":"https://bhavinjawade.github.io/","worksFor":{"@type":"Organization","name":"Netflix","url":"https://research.netflix.com/"}},{"@id":"https://bhavinjawade.github.io/post/haarcascade/#breadcrumb","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","item":"https://bhavinjawade.github.io/","name":"Home","position":1},{"@type":"ListItem","item":"https://bhavinjawade.github.io/post/","name":"Posts","position":2},{"@type":"ListItem","item":"https://bhavinjawade.github.io/post/haarcascade/","name":"Training HaarCascade Model on Microsoft Azure.","position":3}]}]}</script>
   
   <meta name="robots" content="max-image-preview:large">
   
@@ -343,25 +352,6 @@
         
 
         <li class="nav-item">
-          <a class="nav-link" href="/tutorial/">
-            
-            <span>Tutorials</span>
-            
-          </a>
-        </li>
-
-        
-        
-
-        
-
-        
-        
-        
-          
-        
-
-        <li class="nav-item">
           <a class="nav-link" href="/#contact">
             
             <span>Contact</span>
@@ -378,10 +368,12 @@
         
         
           
+            
+          
         
 
         <li class="nav-item">
-          <a class="nav-link" href="/files/bhavin_jawade_cv.pdf">
+          <a class="nav-link" href="/files/Bhavin_Jawade_CV.pdf" target="_blank" rel="noopener">
             
             <span>Resume</span>
             
@@ -465,22 +457,7 @@
   
   
   <div>
-    
-
-
-
-  <span itemscope itemprop="author" itemtype="http://schema.org/Person">
-      <span itemprop="name">
-        
-
-      
-      
-      
-        <a href="/authors/admin/">Bhavin Jawade</a></span></span>
-  
-
-
-
+    <span itemscope itemprop="author" itemtype="https://schema.org/Person" itemid="https://bhavinjawade.github.io/#person"><a itemprop="url" rel="author" href="/"><span itemprop="name">Bhavin Jawade</span></a></span>
   </div>
   
   
@@ -611,22 +588,7 @@
   
   
   <div>
-    
-
-
-
-  <span itemscope itemprop="author" itemtype="http://schema.org/Person">
-      <span itemprop="name">
-        
-
-      
-      
-      
-        <a href="/authors/admin/">Bhavin Jawade</a></span></span>
-  
-
-
-
+    <span itemscope itemprop="author" itemtype="https://schema.org/Person" itemid="https://bhavinjawade.github.io/#person"><a itemprop="url" rel="author" href="/"><span itemprop="name">Bhavin Jawade</span></a></span>
   </div>
   
   
@@ -860,16 +822,17 @@ def store_raw_images():
     </div>
 
     
-
-
 <div class="article-tags">
   
-  <a class="badge badge-light" href="/tags/academic/">Academic</a>
+    
+      <a class="badge badge-light" href="/tags/academic/">Academic</a>
+    
   
-  <a class="badge badge-light" href="">cMachine Learning</a>
+    
+      <a class="badge badge-light" href="/tags/cmachine-learning/">cMachine Learning</a>
+    
   
 </div>
-
 
 
 
@@ -893,14 +856,15 @@ def store_raw_images():
 
 
 
-<div class="media author-card" itemscope itemtype="http://schema.org/Person">
+
+<div class="media author-card" itemscope itemtype="https://schema.org/Person" itemid="https://bhavinjawade.github.io/#person">
   
   
-  <img class="portrait mr-3" src="/author/admin/avatar_11_huf1e191aac5c1b707a6496a879e870233_107867_250x250_fill_lanczos_center_2.png" itemprop="image" alt="Avatar">
+  <img class="portrait mr-3" src="/author/admin/avatar_11_huf1e191aac5c1b707a6496a879e870233_107867_250x250_fill_lanczos_center_2.png" itemprop="image" alt="Bhavin Jawade">
   
 
   <div class="media-body">
-    <h5 class="card-title" itemprop="name"><a href="/authors/admin">Bhavin Jawade</a></h5>
+    <h5 class="card-title" itemprop="name"><a href="/">Bhavin Jawade</a></h5>
     <h6 class="card-subtitle">Senior Research Scientist @ Netflix</h6>
     <p class="card-text" itemprop="description">Senior Research Scientist at Netflix working on multimodal LLMs, post-training, reward modeling, and evaluation.</p>
     <ul class="network-icon" aria-hidden="true">
@@ -917,7 +881,7 @@ def store_raw_images():
         
       
       <li>
-        <a itemprop="sameAs" href="/#contact" >
+        <a  href="/#contact" >
           <i class="fas fa-envelope"></i>
         </a>
       </li>
@@ -934,7 +898,7 @@ def store_raw_images():
         
       
       <li>
-        <a itemprop="sameAs" href="https://twitter.com/bhavinjawade" target="_blank" rel="noopener">
+        <a itemprop="sameAs" href="https://x.com/BhavinJawade" target="_blank" rel="noopener">
           <i class="fab fa-twitter"></i>
         </a>
       </li>
