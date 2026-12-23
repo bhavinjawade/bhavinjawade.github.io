@@ -1369,6 +1369,66 @@ Feb 2021 - Won the Maple Ridge Hackathon organized Govt. British Comlumbia. -->
   <div class="col-12 col-lg-4 section-heading">
     <h1>Recent Publications</h1>
     
+    
+      <style>
+  .paper-preview { order: 1; }
+  .media.stream-item .paper-loop img {
+    width: 180px;
+    max-width: none;
+    height: auto;
+    border-radius: 9px;
+  }
+  #publications .stream-item .media-body { min-width: 0; overflow-wrap: anywhere; }
+  .btn.paper-motion { margin: 0 0 1rem; padding: .38rem .75rem; font-size: 14px; }
+  @media (max-width: 575px) {
+    #publications .stream-item { display: flow-root; }
+    #publications .paper-preview { float: right; margin-bottom: .5rem; }
+    #publications .paper-loop img { width: min(40vw, 180px); }
+  }
+</style>
+<button type="button" hidden class="btn btn-outline-primary btn-sm paper-motion">Pause animations</button>
+<script>
+  (function (button) {
+    document.addEventListener('DOMContentLoaded', function () {
+      var sources = button.closest('section').querySelectorAll('.paper-loop source');
+      if (!sources.length) return;
+      var preference = window.matchMedia('(prefers-reduced-motion: reduce)');
+      var paused = preference.matches;
+      var visible = new Set();
+      var observer = window.IntersectionObserver && new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          var source = entry.target.querySelector('source');
+          if (entry.isIntersecting) visible.add(source);
+          else visible.delete(source);
+          setMotion(source);
+        });
+      }, { rootMargin: '240px 0px' });
+      function setMotion(source) {
+        var play = !paused && (!observer || visible.has(source));
+        source.media = play ? 'not all' : 'all';
+      }
+      if (observer) {
+        sources.forEach(function (source) { observer.observe(source.parentNode); });
+      }
+      function update() {
+        sources.forEach(setMotion);
+        button.textContent = paused ? 'Play animations' : 'Pause animations';
+      }
+      button.addEventListener('click', function () {
+        paused = !paused;
+        update();
+      });
+      preference.addEventListener('change', function () {
+        paused = preference.matches;
+        update();
+      });
+      update();
+      button.hidden = false;
+    });
+  })(document.currentScript.previousElementSibling);
+</script>
+
+    
   </div>
   <div class="col-12 col-lg-8">
 
@@ -1404,6 +1464,15 @@ Quickly discover relevant content by [filtering publications](https://bhavinjawa
 
 
 <div class="media stream-item" itemscope itemtype="http://schema.org/ScholarlyArticle">
+  <div class="ml-3 paper-preview">
+    <a href="/publication/proxyfusion/" aria-label="ProxyFusion: Face Feature Aggregation Through Sparse Experts">
+      <picture class="paper-loop">
+        <source media="(prefers-reduced-motion: reduce)" srcset="/paper-loops/proxyfusion.png">
+        <img src="/paper-loops/proxyfusion.gif" itemprop="image" alt="Sparse expert routes combine low-resolution face observations into one identity representation."
+             width="180" height="128" loading="lazy" decoding="async">
+      </picture>
+    </a>
+  </div>
   <div class="media-body">
 
     
@@ -1554,15 +1623,6 @@ Quickly discover relevant content by [filtering publications](https://bhavinjawa
     
 
   </div>
-  <div class="ml-3">
-    
-    
-    
-    <a href="/publication/proxyfusion/">
-      <img src="/publication/proxyfusion/featured_hu5a2305dc9186a7f10a67d72dd8324682_2099040_150x0_resize_lanczos_2.png" itemprop="image">
-    </a>
-    
-  </div>
 </div>
 
       
@@ -1588,6 +1648,15 @@ Quickly discover relevant content by [filtering publications](https://bhavinjawa
 
 
 <div class="media stream-item" itemscope itemtype="http://schema.org/ScholarlyArticle">
+  <div class="ml-3 paper-preview">
+    <a href="/publication/speechcritic/" aria-label="SpeechCritic: Learning a Diagnostic Speech Judge from Limited Human Preferences">
+      <picture class="paper-loop">
+        <source media="(prefers-reduced-motion: reduce)" srcset="/paper-loops/speechcritic.png">
+        <img src="/paper-loops/speechcritic.gif" itemprop="image" alt="Reference and two dubs feed a 7B judge. A wins on speaker, B on emotion, and timing ties."
+             width="180" height="128" loading="lazy" decoding="async">
+      </picture>
+    </a>
+  </div>
   <div class="media-body">
 
     
@@ -1709,15 +1778,6 @@ Quickly discover relevant content by [filtering publications](https://bhavinjawa
     
 
   </div>
-  <div class="ml-3">
-    
-    
-    
-    <a href="/publication/speechcritic/">
-      <img src="/publication/speechcritic/featured_hu45c64fc9db4e1b1227c8c97d2fed2e4c_242685_150x0_resize_lanczos_2.png" itemprop="image">
-    </a>
-    
-  </div>
 </div>
 
       
@@ -1743,6 +1803,15 @@ Quickly discover relevant content by [filtering publications](https://bhavinjawa
 
 
 <div class="media stream-item" itemscope itemtype="http://schema.org/ScholarlyArticle">
+  <div class="ml-3 paper-preview">
+    <a href="/publication/scotwacv/" aria-label="SCOT: Self-Supervised Contrastive Pretraining For Zero-Shot Compositional Retrieval">
+      <picture class="paper-loop">
+        <source media="(prefers-reduced-motion: reduce)" srcset="/paper-loops/scotwacv.png">
+        <img src="/paper-loops/scotwacv.gif" itemprop="image" alt="A plain phone case and an edit prompt retrieve the case with a duck from three candidates."
+             width="180" height="128" loading="lazy" decoding="async">
+      </picture>
+    </a>
+  </div>
   <div class="media-body">
 
     
@@ -1900,15 +1969,6 @@ Quickly discover relevant content by [filtering publications](https://bhavinjawa
     
 
   </div>
-  <div class="ml-3">
-    
-    
-    
-    <a href="/publication/scotwacv/">
-      <img src="/publication/scotwacv/featured_hua357e4485bde943a39ceab9e7f2e5257_69063_150x0_resize_lanczos_2.png" itemprop="image">
-    </a>
-    
-  </div>
 </div>
 
       
@@ -1934,6 +1994,15 @@ Quickly discover relevant content by [filtering publications](https://bhavinjawa
 
 
 <div class="media stream-item" itemscope itemtype="http://schema.org/ScholarlyArticle">
+  <div class="ml-3 paper-preview">
+    <a href="/publication/naploss/" aria-label="NAPReg: Nouns As Proxies Regularization for Semantically Aware Cross-Modal Embeddings">
+      <picture class="paper-loop">
+        <source media="(prefers-reduced-motion: reduce)" srcset="/paper-loops/naploss.png">
+        <img src="/paper-loops/naploss.gif" itemprop="image" alt="Fire truck, car and skier images move through an embedding space to cluster around their noun proxies."
+             width="180" height="128" loading="lazy" decoding="async">
+      </picture>
+    </a>
+  </div>
   <div class="media-body">
 
     
@@ -2063,15 +2132,6 @@ Quickly discover relevant content by [filtering publications](https://bhavinjawa
     
 
   </div>
-  <div class="ml-3">
-    
-    
-    
-    <a href="/publication/naploss/">
-      <img src="/publication/naploss/featured_hu3db01e5a08a08a0b09b934b306b1bc26_2480401_150x0_resize_q90_lanczos.jpg" itemprop="image">
-    </a>
-    
-  </div>
 </div>
 
       
@@ -2097,6 +2157,15 @@ Quickly discover relevant content by [filtering publications](https://bhavinjawa
 
 
 <div class="media stream-item" itemscope itemtype="http://schema.org/ScholarlyArticle">
+  <div class="ml-3 paper-preview">
+    <a href="/publication/heartheflow/" aria-label="Hear The Flow: Optical Flow-Based Self-Supervised Visual Sound Source Localization">
+      <picture class="paper-loop">
+        <source media="(prefers-reduced-motion: reduce)" srcset="/paper-loops/heartheflow.png">
+        <img src="/paper-loops/heartheflow.gif" itemprop="image" alt="Flow vectors and sound localization contours highlight the engine area of a car."
+             width="180" height="128" loading="lazy" decoding="async">
+      </picture>
+    </a>
+  </div>
   <div class="media-body">
 
     
@@ -2226,15 +2295,6 @@ Quickly discover relevant content by [filtering publications](https://bhavinjawa
     
 
   </div>
-  <div class="ml-3">
-    
-    
-    
-    <a href="/publication/heartheflow/">
-      <img src="/publication/heartheflow/featured_hu7bb683eb7c40424f221185da56910e16_351470_150x0_resize_q90_lanczos.jpg" itemprop="image">
-    </a>
-    
-  </div>
 </div>
 
       
@@ -2260,6 +2320,15 @@ Quickly discover relevant content by [filtering publications](https://bhavinjawa
 
 
 <div class="media stream-item" itemscope itemtype="http://schema.org/ScholarlyArticle">
+  <div class="ml-3 paper-preview">
+    <a href="/publication/conan/" aria-label="CoNAN: Conditional Neural Aggregation Network For Unconstrained Face Feature Fusion">
+      <picture class="paper-loop">
+        <source media="(prefers-reduced-motion: reduce)" srcset="/paper-loops/conan.png">
+        <img src="/paper-loops/conan.gif" itemprop="image" alt="Frame weights adapt to a set of face views and form one template."
+             width="180" height="128" loading="lazy" decoding="async">
+      </picture>
+    </a>
+  </div>
   <div class="media-body">
 
     
@@ -2391,15 +2460,6 @@ Quickly discover relevant content by [filtering publications](https://bhavinjawa
     
 
   </div>
-  <div class="ml-3">
-    
-    
-    
-    <a href="/publication/conan/">
-      <img src="/publication/conan/featured_hu3b55b9136215d3928e46e9245dfc82ae_170241_150x0_resize_lanczos_2.png" itemprop="image">
-    </a>
-    
-  </div>
 </div>
 
       
@@ -2425,6 +2485,15 @@ Quickly discover relevant content by [filtering publications](https://bhavinjawa
 
 
 <div class="media stream-item" itemscope itemtype="http://schema.org/ScholarlyArticle">
+  <div class="ml-3 paper-preview">
+    <a href="/publication/netlfix_rsms/" aria-label="Audio-Visual Representation Learning For Lip-Sync Estimation Through Ranking Augmented Contrastive Training">
+      <picture class="paper-loop">
+        <source media="(prefers-reduced-motion: reduce)" srcset="/paper-loops/netlfix_rsms.png">
+        <img src="/paper-loops/netlfix_rsms.gif" itemprop="image" alt="Lip and speech features are ranked by synchronization, from aligned to dubbed to offset."
+             width="180" height="128" loading="lazy" decoding="async">
+      </picture>
+    </a>
+  </div>
   <div class="media-body">
 
     
@@ -2547,15 +2616,6 @@ Quickly discover relevant content by [filtering publications](https://bhavinjawa
     
 
   </div>
-  <div class="ml-3">
-    
-    
-    
-    <a href="/publication/netlfix_rsms/">
-      <img src="/publication/netlfix_rsms/featured_hu600085911243ef34d97f454b45d4ec6a_450621_150x0_resize_lanczos_2.png" itemprop="image">
-    </a>
-    
-  </div>
 </div>
 
       
@@ -2581,6 +2641,15 @@ Quickly discover relevant content by [filtering publications](https://bhavinjawa
 
 
 <div class="media stream-item" itemscope itemtype="http://schema.org/ScholarlyArticle">
+  <div class="ml-3 paper-preview">
+    <a href="/publication/tbiomconan/" aria-label="Conditional Neural Aggregation Network For Unconstrained Long Range Biometric Feature Fusion">
+      <picture class="paper-loop">
+        <source media="(prefers-reduced-motion: reduce)" srcset="/paper-loops/tbiomconan.png">
+        <img src="/paper-loops/tbiomconan.gif" itemprop="image" alt="Face, body and walking patterns feed a shared identity representation."
+             width="180" height="128" loading="lazy" decoding="async">
+      </picture>
+    </a>
+  </div>
   <div class="media-body">
 
     
@@ -2717,15 +2786,6 @@ Quickly discover relevant content by [filtering publications](https://bhavinjawa
     
 
   </div>
-  <div class="ml-3">
-    
-    
-    
-    <a href="/publication/tbiomconan/">
-      <img src="/publication/tbiomconan/featured_hu3b55b9136215d3928e46e9245dfc82ae_170241_150x0_resize_lanczos_2.png" itemprop="image">
-    </a>
-    
-  </div>
 </div>
 
       
@@ -2751,6 +2811,15 @@ Quickly discover relevant content by [filtering publications](https://bhavinjawa
 
 
 <div class="media stream-item" itemscope itemtype="http://schema.org/ScholarlyArticle">
+  <div class="ml-3 paper-preview">
+    <a href="/publication/phd-thesis/" aria-label="Multimodal Contrastive Models Through Zero-Shot Training">
+      <picture class="paper-loop">
+        <source media="(prefers-reduced-motion: reduce)" srcset="/paper-loops/phd-thesis.png">
+        <img src="/paper-loops/phd-thesis.gif" itemprop="image" alt="Image and language embeddings align in a shared space for zero-shot retrieval."
+             width="180" height="128" loading="lazy" decoding="async">
+      </picture>
+    </a>
+  </div>
   <div class="media-body">
 
     
@@ -2836,15 +2905,6 @@ Quickly discover relevant content by [filtering publications](https://bhavinjawa
     
 
   </div>
-  <div class="ml-3">
-    
-    
-    
-    <a href="/publication/phd-thesis/">
-      <img src="/publication/phd-thesis/featured_hud5a5eae93217e43d248295d81535263a_85559_150x0_resize_lanczos_2.png" itemprop="image">
-    </a>
-    
-  </div>
 </div>
 
       
@@ -2870,6 +2930,15 @@ Quickly discover relevant content by [filtering publications](https://bhavinjawa
 
 
 <div class="media stream-item" itemscope itemtype="http://schema.org/ScholarlyArticle">
+  <div class="ml-3 paper-preview">
+    <a href="/publication/align-then-reason/" aria-label="Align Then Reason: A Multimodal Lip-Sync Judge for Dubbing">
+      <picture class="paper-loop">
+        <source media="(prefers-reduced-motion: reduce)" srcset="/paper-loops/align-then-reason.png">
+        <img src="/paper-loops/align-then-reason.gif" itemprop="image" alt="A monotonic path aligns silent mouth movements with the sounds in a proposed line of text."
+             width="180" height="128" loading="lazy" decoding="async">
+      </picture>
+    </a>
+  </div>
   <div class="media-body">
 
     
@@ -3005,15 +3074,6 @@ Quickly discover relevant content by [filtering publications](https://bhavinjawa
     
 
   </div>
-  <div class="ml-3">
-    
-    
-    
-    <a href="/publication/align-then-reason/">
-      <img src="/publication/align-then-reason/featured_huc135af4f9a697e4f94a18319c67d0501_429364_150x0_resize_lanczos_2.png" itemprop="image">
-    </a>
-    
-  </div>
 </div>
 
       
@@ -3039,6 +3099,15 @@ Quickly discover relevant content by [filtering publications](https://bhavinjawa
 
 
 <div class="media stream-item" itemscope itemtype="http://schema.org/ScholarlyArticle">
+  <div class="ml-3 paper-preview">
+    <a href="/publication/louder-longer-livelier/" aria-label="Louder, Longer, Livelier: Acoustic Shortcuts and Underspecified Rationales in Speech LLM Judges">
+      <picture class="paper-loop">
+        <source media="(prefers-reduced-motion: reduce)" srcset="/paper-loops/louder-longer-livelier.png">
+        <img src="/paper-loops/louder-longer-livelier.gif" itemprop="image" alt="Changing only the gain of the same line can shift a speech judge’s preference."
+             width="180" height="128" loading="lazy" decoding="async">
+      </picture>
+    </a>
+  </div>
   <div class="media-body">
 
     
@@ -3160,15 +3229,6 @@ Quickly discover relevant content by [filtering publications](https://bhavinjawa
     
 
   </div>
-  <div class="ml-3">
-    
-    
-    
-    <a href="/publication/louder-longer-livelier/">
-      <img src="/publication/louder-longer-livelier/featured_hubb273a261db3ff21e7e70714ec355332_91994_150x0_resize_lanczos_2.png" itemprop="image">
-    </a>
-    
-  </div>
 </div>
 
       
@@ -3194,6 +3254,15 @@ Quickly discover relevant content by [filtering publications](https://bhavinjawa
 
 
 <div class="media stream-item" itemscope itemtype="http://schema.org/ScholarlyArticle">
+  <div class="ml-3 paper-preview">
+    <a href="/publication/tqlite/" aria-label="TQLite: Multi-LLM Jury Guided Distillation for Real-time MQM Translation Quality Evaluation">
+      <picture class="paper-loop">
+        <source media="(prefers-reduced-motion: reduce)" srcset="/paper-loops/tqlite.png">
+        <img src="/paper-loops/tqlite.gif" itemprop="image" alt="Three language model judges distill translation error detection into a smaller model."
+             width="180" height="128" loading="lazy" decoding="async">
+      </picture>
+    </a>
+  </div>
   <div class="media-body">
 
     
@@ -3294,15 +3363,6 @@ Quickly discover relevant content by [filtering publications](https://bhavinjawa
     
 
   </div>
-  <div class="ml-3">
-    
-    
-    
-    <a href="/publication/tqlite/">
-      <img src="/publication/tqlite/featured_hu79d3a30028c83b65ff3d270a7bed876a_44566_150x0_resize_lanczos_2.png" itemprop="image">
-    </a>
-    
-  </div>
 </div>
 
       
@@ -3328,6 +3388,15 @@ Quickly discover relevant content by [filtering publications](https://bhavinjawa
 
 
 <div class="media stream-item" itemscope itemtype="http://schema.org/ScholarlyArticle">
+  <div class="ml-3 paper-preview">
+    <a href="/publication/ridgeformer/" aria-label="Ridgeformer: Mutli-Stage Contrastive Training For Fine-grained Cross-Domain Fingerprint Recognition">
+      <picture class="paper-loop">
+        <source media="(prefers-reduced-motion: reduce)" srcset="/paper-loops/ridgeformer.png">
+        <img src="/paper-loops/ridgeformer.gif" itemprop="image" alt="Coarse fingerprint alignment narrows to two corresponding ridge patches."
+             width="180" height="128" loading="lazy" decoding="async">
+      </picture>
+    </a>
+  </div>
   <div class="media-body">
 
     
@@ -3447,15 +3516,6 @@ Quickly discover relevant content by [filtering publications](https://bhavinjawa
     
 
   </div>
-  <div class="ml-3">
-    
-    
-    
-    <a href="/publication/ridgeformer/">
-      <img src="/publication/ridgeformer/featured_hu7fb5bcce0784588d0c13b33cb791bff5_123082_150x0_resize_lanczos_2.png" itemprop="image">
-    </a>
-    
-  </div>
 </div>
 
       
@@ -3481,6 +3541,15 @@ Quickly discover relevant content by [filtering publications](https://bhavinjawa
 
 
 <div class="media stream-item" itemscope itemtype="http://schema.org/ScholarlyArticle">
+  <div class="ml-3 paper-preview">
+    <a href="/publication/miracle-wacv2026/" aria-label="LLM Augmented Intervenable Multimodal Adaptor for Post-operative Complication Prediction in Lung Cancer Surgery">
+      <picture class="paper-loop">
+        <source media="(prefers-reduced-motion: reduce)" srcset="/paper-loops/miracle-wacv2026.png">
+        <img src="/paper-loops/miracle-wacv2026.gif" itemprop="image" alt="Clinical and imaging features converge on a shared hypersphere for surgical risk prediction."
+             width="180" height="128" loading="lazy" decoding="async">
+      </picture>
+    </a>
+  </div>
   <div class="media-body">
 
     
@@ -3614,15 +3683,6 @@ Quickly discover relevant content by [filtering publications](https://bhavinjawa
     
 
   </div>
-  <div class="ml-3">
-    
-    
-    
-    <a href="/publication/miracle-wacv2026/">
-      <img src="/publication/miracle-wacv2026/featured_hu54a9cf6844a4f41f2ba4e3b4a080c77f_148072_150x0_resize_lanczos_2.png" itemprop="image">
-    </a>
-    
-  </div>
 </div>
 
       
@@ -3648,6 +3708,15 @@ Quickly discover relevant content by [filtering publications](https://bhavinjawa
 
 
 <div class="media stream-item" itemscope itemtype="http://schema.org/ScholarlyArticle">
+  <div class="ml-3 paper-preview">
+    <a href="/publication/aacr-lung-cancer-risk/" aria-label="Multimodal LLM-Driven Intervention for Precision Risk Prediction in Lung Cancer Surgery">
+      <picture class="paper-loop">
+        <source media="(prefers-reduced-motion: reduce)" srcset="/paper-loops/aacr-lung-cancer-risk.png">
+        <img src="/paper-loops/aacr-lung-cancer-risk.gif" itemprop="image" alt="Clinical and imaging inputs produce a risk summary that a clinician can edit."
+             width="180" height="128" loading="lazy" decoding="async">
+      </picture>
+    </a>
+  </div>
   <div class="media-body">
 
     
@@ -3783,10 +3852,6 @@ Quickly discover relevant content by [filtering publications](https://bhavinjawa
     
 
   </div>
-  <div class="ml-3">
-    
-    
-  </div>
 </div>
 
       
@@ -3812,6 +3877,15 @@ Quickly discover relevant content by [filtering publications](https://bhavinjawa
 
 
 <div class="media stream-item" itemscope itemtype="http://schema.org/ScholarlyArticle">
+  <div class="ml-3 paper-preview">
+    <a href="/publication/realcqa/" aria-label="RealCQA: Scientific Chart Question Answering as a Test-Bed for First-Order Logic">
+      <picture class="paper-loop">
+        <source media="(prefers-reduced-motion: reduce)" srcset="/paper-loops/realcqa.png">
+        <img src="/paper-loops/realcqa.gif" itemprop="image" alt="A chart query counts the bars that exceed the reference bar C."
+             width="180" height="128" loading="lazy" decoding="async">
+      </picture>
+    </a>
+  </div>
   <div class="media-body">
 
     
@@ -3941,15 +4015,6 @@ Quickly discover relevant content by [filtering publications](https://bhavinjawa
     
 
   </div>
-  <div class="ml-3">
-    
-    
-    
-    <a href="/publication/realcqa/">
-      <img src="/publication/realcqa/featured_hu3cdb9c5dbb4f5695926664860042ddae_65914_150x0_resize_lanczos_2.png" itemprop="image">
-    </a>
-    
-  </div>
 </div>
 
       
@@ -3975,6 +4040,15 @@ Quickly discover relevant content by [filtering publications](https://bhavinjawa
 
 
 <div class="media stream-item" itemscope itemtype="http://schema.org/ScholarlyArticle">
+  <div class="ml-3 paper-preview">
+    <a href="/publication/ridgebase/" aria-label="RidgeBase: A Cross-Sensor Multi-Finger Contactless Fingerprint Dataset">
+      <picture class="paper-loop">
+        <source media="(prefers-reduced-motion: reduce)" srcset="/paper-loops/ridgebase.png">
+        <img src="/paper-loops/ridgebase.gif" itemprop="image" alt="Fingerprints captured by phone correspond across sensors as a multi-finger set."
+             width="180" height="128" loading="lazy" decoding="async">
+      </picture>
+    </a>
+  </div>
   <div class="media-body">
 
     
@@ -4112,15 +4186,6 @@ Quickly discover relevant content by [filtering publications](https://bhavinjawa
     
 
   </div>
-  <div class="ml-3">
-    
-    
-    
-    <a href="/publication/ridgebase/">
-      <img src="/publication/ridgebase/featured_hu595491e55c024f5c0090ccdea2941293_429005_150x0_resize_q90_lanczos.jpg" itemprop="image">
-    </a>
-    
-  </div>
 </div>
 
       
@@ -4146,6 +4211,15 @@ Quickly discover relevant content by [filtering publications](https://bhavinjawa
 
 
 <div class="media stream-item" itemscope itemtype="http://schema.org/ScholarlyArticle">
+  <div class="ml-3 paper-preview">
+    <a href="/publication/gestspoof/" aria-label="GestSpoof: Gesture Based Spatio-Temporal Representation Learning for Robust Fingerprint Presentation Attack Detection">
+      <picture class="paper-loop">
+        <source media="(prefers-reduced-motion: reduce)" srcset="/paper-loops/gestspoof.png">
+        <img src="/paper-loops/gestspoof.gif" itemprop="image" alt="A sequence of finger gestures traces a motion pattern for spoof detection."
+             width="180" height="128" loading="lazy" decoding="async">
+      </picture>
+    </a>
+  </div>
   <div class="media-body">
 
     
@@ -4257,15 +4331,6 @@ Quickly discover relevant content by [filtering publications](https://bhavinjawa
     
 
   </div>
-  <div class="ml-3">
-    
-    
-    
-    <a href="/publication/gestspoof/">
-      <img src="/publication/gestspoof/featured_hu716b2104b255fc09c70608bc7e62109e_111857_150x0_resize_lanczos_2.png" itemprop="image">
-    </a>
-    
-  </div>
 </div>
 
       
@@ -4291,6 +4356,15 @@ Quickly discover relevant content by [filtering publications](https://bhavinjawa
 
 
 <div class="media stream-item" itemscope itemtype="http://schema.org/ScholarlyArticle">
+  <div class="ml-3 paper-preview">
+    <a href="/publication/dior/" aria-label="DIOR: Dataset for Indoor-Outdoor Reidentification Long Range 3D/2D Skeleton Gait Collection Pipeline, Semi-Automated Gait Keypoint Labeling and Baseline Evaluation Methods">
+      <picture class="paper-loop">
+        <source media="(prefers-reduced-motion: reduce)" srcset="/paper-loops/dior.png">
+        <img src="/paper-loops/dior.gif" itemprop="image" alt="Multiple camera views triangulate a 3D walking skeleton and project it back into 2D."
+             width="180" height="128" loading="lazy" decoding="async">
+      </picture>
+    </a>
+  </div>
   <div class="media-body">
 
     
@@ -4416,15 +4490,6 @@ Quickly discover relevant content by [filtering publications](https://bhavinjawa
     
 
   </div>
-  <div class="ml-3">
-    
-    
-    
-    <a href="/publication/dior/">
-      <img src="/publication/dior/featured_hu622b44e3dd0e70f773704f4803691350_251268_150x0_resize_lanczos_2.png" itemprop="image">
-    </a>
-    
-  </div>
 </div>
 
       
@@ -4450,6 +4515,15 @@ Quickly discover relevant content by [filtering publications](https://bhavinjawa
 
 
 <div class="media stream-item" itemscope itemtype="http://schema.org/ScholarlyArticle">
+  <div class="ml-3 paper-preview">
+    <a href="/publication/advit/" aria-label="AD-ViT: Attribute De-biased Vision Transformer for Long-Term Person Re-identification">
+      <picture class="paper-loop">
+        <source media="(prefers-reduced-motion: reduce)" srcset="/paper-loops/advit.png">
+        <img src="/paper-loops/advit.gif" itemprop="image" alt="The same person is matched across clothing changes on three days."
+             width="180" height="128" loading="lazy" decoding="async">
+      </picture>
+    </a>
+  </div>
   <div class="media-body">
 
     
@@ -4563,15 +4637,6 @@ Quickly discover relevant content by [filtering publications](https://bhavinjawa
     
 
   </div>
-  <div class="ml-3">
-    
-    
-    
-    <a href="/publication/advit/">
-      <img src="/publication/advit/featured_hue14db73ea03850f5f04a07569086d4f4_1949257_150x0_resize_lanczos_2.png" itemprop="image">
-    </a>
-    
-  </div>
 </div>
 
       
@@ -4597,6 +4662,15 @@ Quickly discover relevant content by [filtering publications](https://bhavinjawa
 
 
 <div class="media stream-item" itemscope itemtype="http://schema.org/ScholarlyArticle">
+  <div class="ml-3 paper-preview">
+    <a href="/publication/livdet-2023-noncontact/" aria-label="Liveness Detection Competition - Noncontact-based Fingerprint Algorithms and Systems (LivDet-2023 Noncontact Fingerprint)">
+      <picture class="paper-loop">
+        <source media="(prefers-reduced-motion: reduce)" srcset="/paper-loops/livdet-2023-noncontact.png">
+        <img src="/paper-loops/livdet-2023-noncontact.gif" itemprop="image" alt="A noncontact scanner compares a live finger with a presentation attack."
+             width="180" height="128" loading="lazy" decoding="async">
+      </picture>
+    </a>
+  </div>
   <div class="media-body">
 
     
@@ -4853,15 +4927,6 @@ Quickly discover relevant content by [filtering publications](https://bhavinjawa
     
 
   </div>
-  <div class="ml-3">
-    
-    
-    
-    <a href="/publication/livdet-2023-noncontact/">
-      <img src="/publication/livdet-2023-noncontact/featured_hu1db576bbef85e0dd2239670a215d4288_373087_150x0_resize_lanczos_2.png" itemprop="image">
-    </a>
-    
-  </div>
 </div>
 
       
@@ -4887,6 +4952,15 @@ Quickly discover relevant content by [filtering publications](https://bhavinjawa
 
 
 <div class="media stream-item" itemscope itemtype="http://schema.org/ScholarlyArticle">
+  <div class="ml-3 paper-preview">
+    <a href="/publication/dml_book_chapter/" aria-label="Deep metric learning for computer vision: A brief overview">
+      <picture class="paper-loop">
+        <source media="(prefers-reduced-motion: reduce)" srcset="/paper-loops/dml_book_chapter.png">
+        <img src="/paper-loops/dml_book_chapter.gif" itemprop="image" alt="A metric learning objective pulls similar examples together and separates different ones."
+             width="180" height="128" loading="lazy" decoding="async">
+      </picture>
+    </a>
+  </div>
   <div class="media-body">
 
     
@@ -4993,15 +5067,6 @@ Quickly discover relevant content by [filtering publications](https://bhavinjawa
     
 
   </div>
-  <div class="ml-3">
-    
-    
-    
-    <a href="/publication/dml_book_chapter/">
-      <img src="/publication/dml_book_chapter/featured_hu07de1abbd6d96584f29648fc6531bb01_128725_150x0_resize_lanczos_2.png" itemprop="image">
-    </a>
-    
-  </div>
 </div>
 
       
@@ -5027,6 +5092,15 @@ Quickly discover relevant content by [filtering publications](https://bhavinjawa
 
 
 <div class="media stream-item" itemscope itemtype="http://schema.org/ScholarlyArticle">
+  <div class="ml-3 paper-preview">
+    <a href="/publication/multiloss/" aria-label="Multi Loss Fusion For Matching Smartphone Captured Contactless Finger Images">
+      <picture class="paper-loop">
+        <source media="(prefers-reduced-motion: reduce)" srcset="/paper-loops/multiloss.png">
+        <img src="/paper-loops/multiloss.gif" itemprop="image" alt="Multiple training losses converge to match phone and contact fingerprint representations."
+             width="180" height="128" loading="lazy" decoding="async">
+      </picture>
+    </a>
+  </div>
   <div class="media-body">
 
     
@@ -5133,15 +5207,6 @@ Quickly discover relevant content by [filtering publications](https://bhavinjawa
     
 
   </div>
-  <div class="ml-3">
-    
-    
-    
-    <a href="/publication/multiloss/">
-      <img src="/publication/multiloss/featured_hu918707bfb8c39b40a2de4b00577c4640_572395_150x0_resize_q90_lanczos.jpg" itemprop="image">
-    </a>
-    
-  </div>
 </div>
 
       
@@ -5167,6 +5232,15 @@ Quickly discover relevant content by [filtering publications](https://bhavinjawa
 
 
 <div class="media stream-item" itemscope itemtype="http://schema.org/ScholarlyArticle">
+  <div class="ml-3 paper-preview">
+    <a href="/publication/deepfake-attention/" aria-label="Attention Guided Multi-Attribute Architecture for Deepfake Detection">
+      <picture class="paper-loop">
+        <source media="(prefers-reduced-motion: reduce)" srcset="/paper-loops/deepfake-attention.png">
+        <img src="/paper-loops/deepfake-attention.gif" itemprop="image" alt="Attention regions on a face are paired with camera sensor noise for deepfake detection."
+             width="180" height="128" loading="lazy" decoding="async">
+      </picture>
+    </a>
+  </div>
   <div class="media-body">
 
     
@@ -5278,10 +5352,6 @@ Quickly discover relevant content by [filtering publications](https://bhavinjawa
     
 
   </div>
-  <div class="ml-3">
-    
-    
-  </div>
 </div>
 
       
@@ -5307,6 +5377,15 @@ Quickly discover relevant content by [filtering publications](https://bhavinjawa
 
 
 <div class="media stream-item" itemscope itemtype="http://schema.org/ScholarlyArticle">
+  <div class="ml-3 paper-preview">
+    <a href="/publication/geofencing/" aria-label="Low Computation in-device geofencing Algorithm using hierarchy based searching for offline usage">
+      <picture class="paper-loop">
+        <source media="(prefers-reduced-motion: reduce)" srcset="/paper-loops/geofencing.png">
+        <img src="/paper-loops/geofencing.gif" itemprop="image" alt="A moving location crosses geographic regions that group nearby points of interest."
+             width="180" height="128" loading="lazy" decoding="async">
+      </picture>
+    </a>
+  </div>
   <div class="media-body">
 
     
@@ -5420,15 +5499,6 @@ Quickly discover relevant content by [filtering publications](https://bhavinjawa
     
 
   </div>
-  <div class="ml-3">
-    
-    
-    
-    <a href="/publication/geofencing/">
-      <img src="/publication/geofencing/featured_hu28c32f41060c63f4a61eac5fe438bcc2_84769_150x0_resize_q90_lanczos.jpg" itemprop="image">
-    </a>
-    
-  </div>
 </div>
 
       
@@ -5512,6 +5582,7 @@ Quickly discover relevant content by [filtering publications](https://bhavinjawa
 <div class="row">
   <div class="col-12 col-lg-4 section-heading">
     <h1>Patents</h1>
+    
     
   </div>
   <div class="col-12 col-lg-8">
@@ -6406,6 +6477,7 @@ Quickly discover relevant content by [filtering publications](https://bhavinjawa
   <div class="col-12 col-lg-4 section-heading">
     <h1>Recent Blogs</h1>
     
+    
   </div>
   <div class="col-12 col-lg-8">
 
@@ -7098,6 +7170,7 @@ Quickly discover relevant content by [filtering publications](https://bhavinjawa
 <div class="row">
   <div class="col-12 col-lg-4 section-heading">
     <h1>Recent &amp; Upcoming Talks</h1>
+    
     
   </div>
   <div class="col-12 col-lg-8">
